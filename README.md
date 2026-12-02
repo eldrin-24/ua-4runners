@@ -4,7 +4,13 @@ A request system for the University of the Assumption 4Runners (utility staff).
 Students and faculty send a request; a 4Runner presses **Accept** and **Done** on the board.
 
 - Request page: `/`
-- 4Runner board: `/board`
+- 4Runner board: `/board` (needs the board PIN; default **1963**)
+
+## Board PIN
+The board asks for a PIN before it shows requests, and the server checks it on every board action.
+Change it with the `BOARD_PIN` environment variable:
+- Vercel: **Settings → Environment Variables →** add `BOARD_PIN`, then redeploy.
+- Laptop: `set BOARD_PIN=1234` before `node server.js` (or edit `start.bat`).
 
 ## Files
 | Path | What it is |

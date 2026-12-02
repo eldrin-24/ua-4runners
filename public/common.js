@@ -27,12 +27,18 @@ function ago(t) {
   const h = Math.round(m / 60);
   return h < 24 ? h + (h === 1 ? ' hr ago' : ' hrs ago') : new Date(t).toLocaleDateString(undefined, { month: 'short', day: 'numeric' });
 }
-async function api(path, body) {
+// api(path)            GET
+// api(path, body)      POST
+// api(path, body, pin) with the 4Runner board PIN (body may be null for GET)
+async function api(path, body, pin) {
   if (location.protocol === 'file:') throw new Error('This page was opened as a file. Run start.bat, then open http://localhost:3000 instead.');
+  const headers = {};
+  if (pin) headers['X-Board-Pin'] = pin;
+  const opts = body ? { method: 'POST', headers: { ...headers, 'Content-Type': 'application/json' }, body: JSON.stringify(body) } : { cache: 'no-store', headers };
   let res;
-  try { res = await fetch(path, body ? { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) } : { cache: 'no-store' }); }
+  try { res = await fetch(path, opts); }
   catch (e) { throw new Error('Cannot reach the 4Runner server. Make sure start.bat is running and you opened the address it shows.'); }
   const data = await res.json().catch(() => ({}));
-  if (!res.ok) throw new Error(data.error || 'Something went wrong. Please try again.');
+  if (!res.ok) { const err = new Error(data.error || 'Something went wrong. Please try again.'); err.status = res.status; err.needPin = !!data.needPin; throw err; }
   return data;
 }

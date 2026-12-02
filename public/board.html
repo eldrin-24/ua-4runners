@@ -4,89 +4,122 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>4Runner Board · UA 4Runners</title>
+<meta name="robots" content="noindex">
 <link rel="icon" type="image/png" href="favicon.png">
 <link rel="apple-touch-icon" href="ua-logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 <style>
-.head{background:#fff;border-bottom:1px solid var(--line);padding-block:20px}
-.head .wrap{display:flex;flex-wrap:wrap;gap:16px 28px;align-items:flex-end;justify-content:space-between}
-.head h1{margin:0;font-size:clamp(28px,3.4vw,40px);font-weight:900;text-transform:uppercase;color:var(--navy);line-height:1.05}
-.head p{margin:4px 0 0;color:var(--mute)}
-.who{display:flex;gap:10px;align-items:flex-end}
-.who label{margin:0;min-width:220px}
-.stats{display:flex;gap:22px}
+.head{background:#fff;border-bottom:1px solid var(--line);padding-block:24px}
+.head .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:20px 40px;align-items:end}
+.head h1{margin:0;font-size:clamp(30px,3.6vw,46px);font-weight:900;text-transform:uppercase;letter-spacing:-.02em;color:var(--navy);line-height:1}
+.head p{margin:8px 0 0;color:var(--mute)}
+.stats{display:flex;gap:24px}
 .stats div{border-left:4px solid var(--red);padding-left:10px}
 .stats div:nth-child(2){border-color:var(--gold)}.stats div:nth-child(3){border-color:var(--green)}
-.stats b{display:block;font-size:30px;font-weight:900;line-height:1}
+.stats b{display:block;font-size:30px;font-weight:900;line-height:1;color:var(--ink)}
 .stats span{font-size:13px;color:var(--mute)}
-.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;padding-block:24px 48px}
-.col h2{display:flex;justify-content:space-between;align-items:center;margin:0 0 12px;font-size:18px;font-weight:900;text-transform:uppercase;color:var(--navy);border-bottom:4px solid var(--red);padding-bottom:8px}
+.who{display:flex;gap:10px;align-items:flex-end}
+.who label{margin:0;min-width:210px}
+.lock{background:none;border:1px solid var(--line);border-radius:8px;min-height:44px;padding:0 14px;font:700 12px Inter,system-ui,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--navy);cursor:pointer}
+.lock:hover{border-color:var(--navy)}
+.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;padding-block:28px 56px}
+.col h2{display:flex;justify-content:space-between;align-items:center;margin:0 0 12px;padding-bottom:10px;border-bottom:4px solid var(--red);font-size:18px;font-weight:900;text-transform:uppercase;color:var(--navy)}
 .col:nth-child(2) h2{border-color:var(--gold)}.col:nth-child(3) h2{border-color:var(--green)}
 .list{display:grid;gap:12px}
-.job{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px;display:grid;gap:8px}
-.job.urgent{border-color:var(--red);box-shadow:inset 5px 0 0 var(--red)}
+.job{display:grid;gap:10px;padding:20px;background:#fff;border:1px solid var(--line);border-radius:4px}
+.job.urgent{box-shadow:inset 4px 0 0 var(--red)}
+.job.late{border-color:var(--red)}
 .job.new{animation:flash 1.2s ease-out 2}
-@keyframes flash{50%{background:#fff3cf}}
-.jtop{display:flex;gap:12px;align-items:center}
-.jtop>div:not(.ico){flex:1}
-.job h3{margin:0;font-size:19px;font-weight:800}
-.where{font-size:17px;font-weight:700;color:var(--navy)}
-.meta{font-size:14px;color:var(--mute)}
+@keyframes flash{50%{background:#fff6d9}}
+@media(prefers-reduced-motion:reduce){.job.new{animation:none}}
+.jtop{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 16px;align-items:start}
+.jtop h3{margin:0;font-size:19px;font-weight:900;text-transform:uppercase;color:var(--navy);line-height:1.1}
+.jtop .ic{width:28px;height:28px;color:var(--navy);grid-row:1/3;grid-column:2}
+.ref{font:700 12px ui-monospace,Consolas,monospace;color:var(--mute)}
+.where{font-size:17px;font-weight:700;color:var(--ink)}
 .job p{margin:0;font-size:15px;overflow-wrap:anywhere}
-.ref{font:700 13px ui-monospace,Consolas,monospace;color:var(--mute)}
-.big{font-size:17px!important;letter-spacing:.06em;min-height:56px}
-.b-take{background:var(--navy);color:#fff}
-.b-done{background:var(--green);color:#fff}
-.small{background:none;border:0;color:var(--mute);font:600 14px Inter,sans-serif;text-decoration:underline;cursor:pointer;justify-self:start;padding:4px 0}
-.empty{background:#fff;border:1px dashed var(--line);border-radius:14px;padding:24px;text-align:center;color:var(--mute)}
-.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:12px 18px;border-radius:10px;font-weight:600;z-index:50}
+.meta{font-size:14px;color:var(--mute)}
+.tags{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.wait{font-size:13px;font-weight:700;color:var(--mute)}
+.late .wait{color:var(--red)}
+.big{min-height:56px;font-size:16px!important;letter-spacing:.08em;text-transform:uppercase}
+.b-take{background:var(--navy);color:#fff}.b-take:hover{background:#0d2f80}
+.b-done{background:var(--green);color:#fff}.b-done:hover{background:#17733f}
+.small{justify-self:start;background:none;border:0;padding:4px 0;color:var(--mute);font:600 14px Inter,sans-serif;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.empty{background:#fff;border:1px dashed var(--line);border-radius:4px;padding:24px;text-align:center;color:var(--mute)}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:60;background:var(--ink);color:#fff;padding:12px 18px;border-radius:8px;font-weight:600;max-width:calc(100vw - 32px)}
 .offline{background:#fde8e8;color:var(--red);padding:10px 16px;text-align:center;font-weight:600}
-@media(max-width:900px){.cols{grid-template-columns:minmax(0,1fr)}}
+/* PIN screen */
+.gate{min-height:calc(100svh - 73px);display:grid;place-items:center;padding:32px 16px;background:var(--bg)}
+.gate form{width:min(380px,100%);background:#fff;border:1px solid var(--line);border-top:4px solid var(--navy);border-radius:4px;padding:28px}
+.gate h1{margin:0 0 6px;font-size:26px;font-weight:900;text-transform:uppercase;color:var(--navy)}
+.gate p{margin:0 0 18px;color:var(--mute);font-size:15px}
+.gate input{font-size:24px;letter-spacing:.4em;text-align:center}
+.gate .btn{margin-top:4px}
+@media(max-width:900px){.head .wrap{grid-template-columns:minmax(0,1fr)}.cols{grid-template-columns:minmax(0,1fr)}.who label{flex:1;min-width:0}}
 </style>
 </head>
 <body>
-<header class="nav pad" id="nav">
+<header class="nav pad">
   <div class="wrap">
     <a class="brand" href="/"><img src="ua-logo.png" alt="University of the Assumption seal"><span><small>University of the Assumption</small><b>4Runners</b></span></a>
-    <nav class="links" style="display:flex;position:static;padding:0;border:0;flex-direction:row"><a href="/">Request page</a></nav>
   </div>
 </header>
-<div class="offline" id="offline" hidden>Hindi ma-connect sa server. Siguraduhing bukas ang server sa laptop.</div>
 
-<section class="head pad">
-  <div class="wrap">
-    <div>
-      <h1>4Runner Board</h1>
-      <p>Pindutin ang <b>Accept</b> kapag pupunta ka na, at <b>Done</b> kapag nagawa na.</p>
-    </div>
-    <div class="stats">
-      <div><b id="sP">0</b><span>Bago</span></div>
-      <div><b id="sI">0</b><span>Ginagawa</span></div>
-      <div><b id="sD">0</b><span>Tapos ngayon</span></div>
-    </div>
-    <div class="who">
-      <label>Pangalan mo (4Runner)<input id="me" maxlength="40" placeholder="hal. Kuya Ben"></label>
-    </div>
-  </div>
+<!-- PIN screen -->
+<section class="gate" id="gate" hidden>
+  <form id="pinForm" novalidate>
+    <h1>4Runner board</h1>
+    <p>For 4Runners and staff only. Enter the board PIN.</p>
+    <label>PIN <input id="pin" type="password" inputmode="numeric" autocomplete="off" maxlength="12"></label>
+    <button class="btn solid" type="submit">Open board</button>
+    <p class="err" id="pinErr" role="alert"></p>
+  </form>
 </section>
 
-<main class="pad">
-  <div class="wrap cols">
-    <section class="col"><h2>Bago <span class="chip c-pending" id="cP">0</span></h2><div class="list" id="lP"></div></section>
-    <section class="col"><h2>Ginagawa <span class="chip c-in_progress" id="cI">0</span></h2><div class="list" id="lI"></div></section>
-    <section class="col"><h2>Tapos na <span class="chip c-done" id="cD">0</span></h2><div class="list" id="lD"></div><button class="small" id="clear" type="button" style="margin-top:10px">Clear finished (demo)</button></section>
-  </div>
-</main>
+<!-- the board -->
+<div id="board" hidden>
+  <div class="offline" id="offline" hidden>Cannot reach the server. Make sure it is running.</div>
+  <section class="head pad">
+    <div class="wrap">
+      <div>
+        <h1>4Runner board</h1>
+        <p>Tap <b>Accept</b> when you are on your way, and <b>Done</b> when it is finished.</p>
+      </div>
+      <div class="stats">
+        <div><b id="sP">0</b><span>New</span></div>
+        <div><b id="sI">0</b><span>In progress</span></div>
+        <div><b id="sD">0</b><span>Done today</span></div>
+      </div>
+      <div class="who">
+        <label>Your name (4Runner)<input id="me" maxlength="40" placeholder="e.g. Kuya Ben"></label>
+        <button class="lock" type="button" id="lockBtn">Lock</button>
+      </div>
+    </div>
+  </section>
+  <main class="pad">
+    <div class="wrap cols">
+      <section class="col"><h2>New <span class="chip c-pending" id="cP">0</span></h2><div class="list" id="lP"></div></section>
+      <section class="col"><h2>In progress <span class="chip c-in_progress" id="cI">0</span></h2><div class="list" id="lI"></div></section>
+      <section class="col"><h2>Done today <span class="chip c-done" id="cD">0</span></h2><div class="list" id="lD"></div><button class="small" id="clear" type="button" style="margin-top:12px">Clear finished requests</button></section>
+    </div>
+  </main>
+</div>
 
 <script src="common.js"></script>
 <script>
-let items = [], seen = null, clearArmed = false;
+const LATE_MIN = 15;                      // a waiting request turns red after this many minutes
+let items = [], seen = null, clearArmed = false, timer = null;
+const ses = { get: k => { try { return sessionStorage.getItem(k) || ''; } catch (e) { return ''; } }, set: (k, v) => { try { v ? sessionStorage.setItem(k, v) : sessionStorage.removeItem(k); } catch (e) {} } };
+let pin = ses.get('ua4r-pin');
 try { $('me').value = localStorage.getItem('ua4r-me') || ''; } catch (e) {}
 $('me').addEventListener('change', () => { try { localStorage.setItem('ua4r-me', $('me').value.trim()); } catch (e) {} });
 
-function toast(t) { const d = el('div', 'toast', t); document.body.append(d); setTimeout(() => d.remove(), 2600); }
+const icon = p => `<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg>`;
+const mins = t => Math.max(0, Math.round((Date.now() - t) / 60000));
+function toast(t) { const d = el('div', 'toast', t); d.setAttribute('role', 'status'); document.body.append(d); setTimeout(() => d.remove(), 2800); }
 
 /* short ding for new requests (works after the first tap on the page) */
 let actx = null;
@@ -96,22 +129,47 @@ function ding() {
   [880, 1320].forEach((f, i) => { const o = actx.createOscillator(), g = actx.createGain(); o.frequency.value = f; g.gain.setValueAtTime(.2, actx.currentTime + i * .15); g.gain.exponentialRampToValueAtTime(.001, actx.currentTime + i * .15 + .3); o.connect(g).connect(actx.destination); o.start(actx.currentTime + i * .15); o.stop(actx.currentTime + i * .15 + .3); });
 }
 
+/* ---------- PIN ---------- */
+function showGate(msg) {
+  clearInterval(timer); timer = null;
+  $('board').hidden = true; $('gate').hidden = false;
+  $('pinErr').textContent = msg || ''; $('pin').value = ''; $('pin').focus();
+}
+$('pinForm').addEventListener('submit', async e => {
+  e.preventDefault();
+  const p = $('pin').value.trim(); if (!p) return;
+  try { items = await api('/api/requests', null, p); }
+  catch (x) { $('pinErr').textContent = x.needPin ? 'Wrong PIN. Please try again.' : x.message; return; }
+  pin = p; ses.set('ua4r-pin', p); openBoard();
+});
+$('lockBtn').addEventListener('click', () => { pin = ''; ses.set('ua4r-pin', ''); showGate(); });
+
+function openBoard() {
+  $('gate').hidden = true; $('board').hidden = false;
+  render(); if (!timer) timer = setInterval(load, 3000);
+}
+
+/* ---------- cards ---------- */
 function card(r, fresh) {
-  const s = svc(r.service), c = el('article', 'job' + (r.urgency === 'urgent' && r.status !== 'done' ? ' urgent' : '') + (fresh ? ' new' : ''));
-  const top = el('div', 'jtop'), i = el('div', 'ico'); i.innerHTML = sv(s[3]);
-  const t = el('div'); t.append(el('h3', '', s[1]), el('span', 'ref', r.id));
-  top.append(i, t);
-  if (r.urgency === 'urgent') top.append(el('span', 'chip c-urgent', 'URGENT'));
+  const s = svc(r.service), waited = mins(r.createdAt);
+  const late = r.status === 'pending' && waited >= LATE_MIN;
+  const c = el('article', 'job' + (r.urgency === 'urgent' && r.status !== 'done' ? ' urgent' : '') + (late ? ' late' : '') + (fresh ? ' new' : ''));
+  const top = el('div', 'jtop'); top.innerHTML = icon(s[3]);
+  top.prepend(el('h3', '', s[1]), el('span', 'ref', r.id));
+  const tags = el('div', 'tags');
+  if (r.urgency === 'urgent') tags.append(el('span', 'chip c-urgent', 'Urgent'));
+  if (r.status === 'pending') tags.append(el('span', 'wait', waited < 1 ? 'Just now' : `Waiting ${waited} min`));
   c.append(top, el('div', 'where', place(r)));
+  if (tags.childNodes.length) c.append(tags);
   if (r.details) c.append(el('p', '', r.details));
-  c.append(el('div', 'meta', r.name + ' · ' + r.dept + (r.contact ? ' · ' + r.contact : '') + ' · ' + ago(r.createdAt)));
+  c.append(el('div', 'meta', [r.name, r.dept, r.contact].filter(Boolean).join(' · ')));
   const btn = (cls, label, action) => { const b = el('button', 'btn big ' + cls, label); b.type = 'button'; b.dataset.id = r.id; b.dataset.action = action; return b; };
-  if (r.status === 'pending') c.append(btn('b-take', 'ACCEPT', 'take'));
+  if (r.status === 'pending') c.append(btn('b-take', 'Accept', 'take'));
   if (r.status === 'in_progress') {
-    c.append(el('div', 'meta', 'Kinuha ni ' + r.takenBy + ' · ' + ago(r.takenAt)), btn('b-done', 'DONE', 'done'));
-    const u = el('button', 'small', 'Ibalik sa Bago'); u.type = 'button'; u.dataset.id = r.id; u.dataset.action = 'release'; c.append(u);
+    c.append(el('div', 'meta', `Accepted by ${r.takenBy} · ${ago(r.takenAt)}`), btn('b-done', 'Done', 'done'));
+    const u = el('button', 'small', 'Put back in New'); u.type = 'button'; u.dataset.id = r.id; u.dataset.action = 'release'; c.append(u);
   }
-  if (r.status === 'done') c.append(el('div', 'meta', 'Ginawa ni ' + r.takenBy + ' · ' + Math.max(1, Math.round((r.doneAt - r.createdAt) / 60000)) + ' min mula nang i-request'));
+  if (r.status === 'done') c.append(el('div', 'meta', `Done by ${r.takenBy} · ${Math.max(1, Math.round((r.doneAt - r.createdAt) / 60000))} min after the request`));
   return c;
 }
 
@@ -121,34 +179,37 @@ function render() {
   const I = items.filter(r => r.status === 'in_progress').sort((a, b) => a.takenAt - b.takenAt);
   const D = items.filter(r => r.status === 'done' && r.doneAt >= today.getTime()).sort((a, b) => b.doneAt - a.doneAt);
   const fresh = new Set(seen ? P.filter(r => !seen.has(r.id)).map(r => r.id) : []);
-  if (fresh.size) { ding(); toast('May bagong request!'); }
+  if (fresh.size) { ding(); toast('New request!'); }
   seen = new Set(items.map(r => r.id));
-  [['lP', 'cP', 'sP', P, 'Walang naghihintay ngayon.'], ['lI', 'cI', 'sI', I, 'Walang ginagawa ngayon.'], ['lD', 'cD', 'sD', D, 'Wala pang natapos ngayong araw.']].forEach(([l, c, s, list, msg]) => {
+  [['lP', 'cP', 'sP', P, 'No one is waiting right now.'], ['lI', 'cI', 'sI', I, 'Nothing in progress.'], ['lD', 'cD', 'sD', D, 'Nothing finished yet today.']].forEach(([l, c, s, list, msg]) => {
     $(c).textContent = $(s).textContent = list.length;
     $(l).replaceChildren(...(list.length ? list.map(r => card(r, fresh.has(r.id))) : [el('div', 'empty', msg)]));
   });
 }
 
 async function load() {
-  try { items = await api('/api/requests'); $('offline').hidden = true; render(); }
-  catch (e) { $('offline').hidden = false; }
+  try { items = await api('/api/requests', null, pin); $('offline').hidden = true; render(); }
+  catch (e) { if (e.needPin) showGate('Please enter the PIN again.'); else $('offline').hidden = false; }
 }
 
 document.addEventListener('click', async e => {
   const b = e.target.closest('button[data-action]'); if (!b) return;
   const by = $('me').value.trim();
-  if (b.dataset.action === 'take' && !by) { toast('Ilagay muna ang pangalan mo sa itaas.'); $('me').focus(); return; }
+  if (b.dataset.action === 'take' && !by) { toast('Type your name at the top first.'); $('me').focus(); return; }
   b.disabled = true;
-  try { await api('/api/requests/' + b.dataset.id, { action: b.dataset.action, by }); await load(); }
-  catch (x) { toast(x.message); b.disabled = false; }
+  try { await api('/api/requests/' + b.dataset.id, { action: b.dataset.action, by }, pin); await load(); }
+  catch (x) { if (x.needPin) showGate('Please enter the PIN again.'); else { toast(x.message); b.disabled = false; load(); } }
 });
 $('clear').addEventListener('click', async () => {
-  if (!clearArmed) { clearArmed = true; $('clear').textContent = 'Tap again to clear finished'; setTimeout(() => { clearArmed = false; $('clear').textContent = 'Clear finished (demo)'; }, 3000); return; }
-  await api('/api/clear-done', {}).catch(() => {}); clearArmed = false; $('clear').textContent = 'Clear finished (demo)'; load();
+  if (!clearArmed) { clearArmed = true; $('clear').textContent = 'Tap again to clear'; setTimeout(() => { clearArmed = false; $('clear').textContent = 'Clear finished requests'; }, 3000); return; }
+  clearArmed = false; $('clear').textContent = 'Clear finished requests';
+  try { await api('/api/clear-done', {}, pin); } catch (x) { toast(x.message); }
+  load();
 });
 
-load();
-setInterval(load, 3000);
+/* start: try the saved PIN, otherwise ask for it */
+if (pin) api('/api/requests', null, pin).then(d => { items = d; openBoard(); }).catch(e => showGate(e.needPin ? '' : e.message));
+else showGate();
 </script>
 </body>
 </html>

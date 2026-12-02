@@ -49,7 +49,7 @@ const server = http.createServer(async (req, res) => {
   const r = routeOf(url.pathname);
   let status = 404, data = { error: 'Not found' };
   try {
-    if (r) [status, data] = await handle(getStore(), { ...r, method: req.method, ids: url.searchParams.get('ids'), body: req.method === 'POST' ? await readBody(req) : {}, ip: req.socket.remoteAddress });
+    if (r) [status, data] = await handle(getStore(), { ...r, method: req.method, ids: url.searchParams.get('ids'), body: req.method === 'POST' ? await readBody(req) : {}, ip: req.socket.remoteAddress, pin: req.headers['x-board-pin'] });
   } catch (e) { status = 500; data = { error: 'Server problem. Please try again.' }; console.error(e); }
   if (req.method === 'POST' && status < 300) console.log(`[${r.route}] ${data.id || ''} ${data.status || ''}`);
   res.writeHead(status, { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store' });
