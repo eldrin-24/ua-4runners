@@ -1,5 +1,4 @@
 // Shared lists for the request page and the 4Runner board.
-const sv = p => '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' + p + '</svg>';
 const SERVICES = [
   ['water','Water refill','Refill or replace water gallons for dispensers in offices, faculty rooms and departments.','<path d="M12 2.5c3.5 4.4 6 7.7 6 11a6 6 0 0 1-12 0c0-3.3 2.5-6.6 6-11z"/><path d="M9 14.5a3 3 0 0 0 3 3"/>'],
   ['cr','CR cleaning','Clean comfort rooms and fix wet floors or clogged sinks and toilets.','<path d="M5 11h14v2a7 7 0 0 1-14 0z"/><path d="M7 11V4h5v7"/><path d="M9 20l-1 2M15 20l1 2"/>'],

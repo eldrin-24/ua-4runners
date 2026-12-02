@@ -187,8 +187,9 @@ function render() {
   });
 }
 
+let busy = 0;                              // actions still waiting for the server
 async function load() {
-  try { items = await api('/api/requests', null, pin); $('offline').hidden = true; render(); }
+  try { const d = await api('/api/requests', null, pin); if (busy) return; items = d; $('offline').hidden = true; render(); }
   catch (e) { if (e.needPin) showGate('Please enter the PIN again.'); else $('offline').hidden = false; }
 }
 
@@ -196,9 +197,20 @@ document.addEventListener('click', async e => {
   const b = e.target.closest('button[data-action]'); if (!b) return;
   const by = $('me').value.trim();
   if (b.dataset.action === 'take' && !by) { toast('Type your name at the top first.'); $('me').focus(); return; }
-  b.disabled = true;
-  try { await api('/api/requests/' + b.dataset.id, { action: b.dataset.action, by, id: b.dataset.id }, pin); await load(); }
-  catch (x) { if (x.needPin) showGate('Please enter the PIN again.'); else { toast(x.message); b.disabled = false; load(); } }
+  // update the screen right away, then confirm with the server in the background
+  const id = b.dataset.id, action = b.dataset.action, i = items.findIndex(r => r.id === id);
+  if (i < 0) return;
+  const before = items[i], now = Date.now();
+  const after = action === 'take' ? { ...before, status: 'in_progress', takenBy: by, takenAt: now }
+    : action === 'done' ? { ...before, status: 'done', doneAt: now }
+    : { ...before, status: 'pending', takenBy: '', takenAt: 0, doneAt: 0 };
+  items = items.map(r => r.id === id ? after : r); render();
+  busy++;
+  try { const saved = await api('/api/requests/' + id, { action, by, id }, pin); items = items.map(r => r.id === id ? saved : r); busy--; render(); }
+  catch (x) {
+    busy--; items = items.map(r => r.id === id ? before : r); render();
+    if (x.needPin) showGate('Please enter the PIN again.'); else { toast(x.message); load(); }
+  }
 });
 $('clear').addEventListener('click', async () => {
   if (!clearArmed) { clearArmed = true; $('clear').textContent = 'Tap again to clear'; setTimeout(() => { clearArmed = false; $('clear').textContent = 'Clear finished requests'; }, 3000); return; }

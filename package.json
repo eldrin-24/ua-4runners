@@ -3,9 +3,6 @@
   "version": "1.0.0",
   "private": true,
   "description": "UA 4Runners request system for the University of the Assumption",
-  "scripts": {
-    "start": "node server.js"
-  },
   "engines": {
     "node": ">=18"
   }
