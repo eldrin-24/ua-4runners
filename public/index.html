@@ -378,7 +378,7 @@ $('mine').addEventListener('click', async e => {
   const b = e.target.closest('button.cancel'); if (!b) return;
   if (b.dataset.sure !== '1') { b.dataset.sure = '1'; b.textContent = 'Tap again to cancel'; setTimeout(() => { if (b.isConnected) { b.dataset.sure = ''; b.textContent = 'Cancel request'; } }, 3000); return; }
   b.disabled = true;
-  try { await api('/api/requests/' + b.dataset.id, { action: 'cancel', key: store.get('ua4r-keys', {})[b.dataset.id] }); }
+  try { await api('/api/requests/' + b.dataset.id, { action: 'cancel', id: b.dataset.id, key: store.get('ua4r-keys', {})[b.dataset.id] }); }
   catch (x) { alert(x.message); }
   refresh();
 });

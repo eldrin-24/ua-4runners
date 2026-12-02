@@ -197,7 +197,7 @@ document.addEventListener('click', async e => {
   const by = $('me').value.trim();
   if (b.dataset.action === 'take' && !by) { toast('Type your name at the top first.'); $('me').focus(); return; }
   b.disabled = true;
-  try { await api('/api/requests/' + b.dataset.id, { action: b.dataset.action, by }, pin); await load(); }
+  try { await api('/api/requests/' + b.dataset.id, { action: b.dataset.action, by, id: b.dataset.id }, pin); await load(); }
   catch (x) { if (x.needPin) showGate('Please enter the PIN again.'); else { toast(x.message); b.disabled = false; load(); } }
 });
 $('clear').addEventListener('click', async () => {
