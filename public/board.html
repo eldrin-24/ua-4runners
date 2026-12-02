@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>4Runner Board · UA 4Runners</title>
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="ua-logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style>
+.head{background:#fff;border-bottom:1px solid var(--line);padding-block:20px}
+.head .wrap{display:flex;flex-wrap:wrap;gap:16px 28px;align-items:flex-end;justify-content:space-between}
+.head h1{margin:0;font-size:clamp(28px,3.4vw,40px);font-weight:900;text-transform:uppercase;color:var(--navy);line-height:1.05}
+.head p{margin:4px 0 0;color:var(--mute)}
+.who{display:flex;gap:10px;align-items:flex-end}
+.who label{margin:0;min-width:220px}
+.stats{display:flex;gap:22px}
+.stats div{border-left:4px solid var(--red);padding-left:10px}
+.stats div:nth-child(2){border-color:var(--gold)}.stats div:nth-child(3){border-color:var(--green)}
+.stats b{display:block;font-size:30px;font-weight:900;line-height:1}
+.stats span{font-size:13px;color:var(--mute)}
+.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;padding-block:24px 48px}
+.col h2{display:flex;justify-content:space-between;align-items:center;margin:0 0 12px;font-size:18px;font-weight:900;text-transform:uppercase;color:var(--navy);border-bottom:4px solid var(--red);padding-bottom:8px}
+.col:nth-child(2) h2{border-color:var(--gold)}.col:nth-child(3) h2{border-color:var(--green)}
+.list{display:grid;gap:12px}
+.job{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px;display:grid;gap:8px}
+.job.urgent{border-color:var(--red);box-shadow:inset 5px 0 0 var(--red)}
+.job.new{animation:flash 1.2s ease-out 2}
+@keyframes flash{50%{background:#fff3cf}}
+.jtop{display:flex;gap:12px;align-items:center}
+.jtop>div:not(.ico){flex:1}
+.job h3{margin:0;font-size:19px;font-weight:800}
+.where{font-size:17px;font-weight:700;color:var(--navy)}
+.meta{font-size:14px;color:var(--mute)}
+.job p{margin:0;font-size:15px;overflow-wrap:anywhere}
+.ref{font:700 13px ui-monospace,Consolas,monospace;color:var(--mute)}
+.big{font-size:17px!important;letter-spacing:.06em;min-height:56px}
+.b-take{background:var(--navy);color:#fff}
+.b-done{background:var(--green);color:#fff}
+.small{background:none;border:0;color:var(--mute);font:600 14px Inter,sans-serif;text-decoration:underline;cursor:pointer;justify-self:start;padding:4px 0}
+.empty{background:#fff;border:1px dashed var(--line);border-radius:14px;padding:24px;text-align:center;color:var(--mute)}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:12px 18px;border-radius:10px;font-weight:600;z-index:50}
+.offline{background:#fde8e8;color:var(--red);padding:10px 16px;text-align:center;font-weight:600}
+@media(max-width:900px){.cols{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<header class="nav pad" id="nav">
+  <div class="wrap">
+    <a class="brand" href="/"><img src="ua-logo.png" alt="University of the Assumption seal"><span><small>University of the Assumption</small><b>4Runners</b></span></a>
+    <nav class="links" style="display:flex;position:static;padding:0;border:0;flex-direction:row"><a href="/">Request page</a></nav>
+  </div>
+</header>
+<div class="offline" id="offline" hidden>Hindi ma-connect sa server. Siguraduhing bukas ang server sa laptop.</div>
+
+<section class="head pad">
+  <div class="wrap">
+    <div>
+      <h1>4Runner Board</h1>
+      <p>Pindutin ang <b>Accept</b> kapag pupunta ka na, at <b>Done</b> kapag nagawa na.</p>
+    </div>
+    <div class="stats">
+      <div><b id="sP">0</b><span>Bago</span></div>
+      <div><b id="sI">0</b><span>Ginagawa</span></div>
+      <div><b id="sD">0</b><span>Tapos ngayon</span></div>
+    </div>
+    <div class="who">
+      <label>Pangalan mo (4Runner)<input id="me" maxlength="40" placeholder="hal. Kuya Ben"></label>
+    </div>
+  </div>
+</section>
+
+<main class="pad">
+  <div class="wrap cols">
+    <section class="col"><h2>Bago <span class="chip c-pending" id="cP">0</span></h2><div class="list" id="lP"></div></section>
+    <section class="col"><h2>Ginagawa <span class="chip c-in_progress" id="cI">0</span></h2><div class="list" id="lI"></div></section>
+    <section class="col"><h2>Tapos na <span class="chip c-done" id="cD">0</span></h2><div class="list" id="lD"></div><button class="small" id="clear" type="button" style="margin-top:10px">Clear finished (demo)</button></section>
+  </div>
+</main>
+
+<script src="common.js"></script>
+<script>
+let items = [], seen = null, clearArmed = false;
+try { $('me').value = localStorage.getItem('ua4r-me') || ''; } catch (e) {}
+$('me').addEventListener('change', () => { try { localStorage.setItem('ua4r-me', $('me').value.trim()); } catch (e) {} });
+
+function toast(t) { const d = el('div', 'toast', t); document.body.append(d); setTimeout(() => d.remove(), 2600); }
+
+/* short ding for new requests (works after the first tap on the page) */
+let actx = null;
+document.addEventListener('click', () => { if (!actx) try { actx = new (window.AudioContext || window.webkitAudioContext)(); } catch (e) {} }, { once: true });
+function ding() {
+  if (!actx) return;
+  [880, 1320].forEach((f, i) => { const o = actx.createOscillator(), g = actx.createGain(); o.frequency.value = f; g.gain.setValueAtTime(.2, actx.currentTime + i * .15); g.gain.exponentialRampToValueAtTime(.001, actx.currentTime + i * .15 + .3); o.connect(g).connect(actx.destination); o.start(actx.currentTime + i * .15); o.stop(actx.currentTime + i * .15 + .3); });
+}
+
+function card(r, fresh) {
+  const s = svc(r.service), c = el('article', 'job' + (r.urgency === 'urgent' && r.status !== 'done' ? ' urgent' : '') + (fresh ? ' new' : ''));
+  const top = el('div', 'jtop'), i = el('div', 'ico'); i.innerHTML = sv(s[3]);
+  const t = el('div'); t.append(el('h3', '', s[1]), el('span', 'ref', r.id));
+  top.append(i, t);
+  if (r.urgency === 'urgent') top.append(el('span', 'chip c-urgent', 'URGENT'));
+  c.append(top, el('div', 'where', place(r)));
+  if (r.details) c.append(el('p', '', r.details));
+  c.append(el('div', 'meta', r.name + ' · ' + r.dept + (r.contact ? ' · ' + r.contact : '') + ' · ' + ago(r.createdAt)));
+  const btn = (cls, label, action) => { const b = el('button', 'btn big ' + cls, label); b.type = 'button'; b.dataset.id = r.id; b.dataset.action = action; return b; };
+  if (r.status === 'pending') c.append(btn('b-take', 'ACCEPT', 'take'));
+  if (r.status === 'in_progress') {
+    c.append(el('div', 'meta', 'Kinuha ni ' + r.takenBy + ' · ' + ago(r.takenAt)), btn('b-done', 'DONE', 'done'));
+    const u = el('button', 'small', 'Ibalik sa Bago'); u.type = 'button'; u.dataset.id = r.id; u.dataset.action = 'release'; c.append(u);
+  }
+  if (r.status === 'done') c.append(el('div', 'meta', 'Ginawa ni ' + r.takenBy + ' · ' + Math.max(1, Math.round((r.doneAt - r.createdAt) / 60000)) + ' min mula nang i-request'));
+  return c;
+}
+
+function render() {
+  const today = new Date(); today.setHours(0, 0, 0, 0);
+  const P = items.filter(r => r.status === 'pending').sort((a, b) => (b.urgency === 'urgent') - (a.urgency === 'urgent') || a.createdAt - b.createdAt);
+  const I = items.filter(r => r.status === 'in_progress').sort((a, b) => a.takenAt - b.takenAt);
+  const D = items.filter(r => r.status === 'done' && r.doneAt >= today.getTime()).sort((a, b) => b.doneAt - a.doneAt);
+  const fresh = new Set(seen ? P.filter(r => !seen.has(r.id)).map(r => r.id) : []);
+  if (fresh.size) { ding(); toast('May bagong request!'); }
+  seen = new Set(items.map(r => r.id));
+  [['lP', 'cP', 'sP', P, 'Walang naghihintay ngayon.'], ['lI', 'cI', 'sI', I, 'Walang ginagawa ngayon.'], ['lD', 'cD', 'sD', D, 'Wala pang natapos ngayong araw.']].forEach(([l, c, s, list, msg]) => {
+    $(c).textContent = $(s).textContent = list.length;
+    $(l).replaceChildren(...(list.length ? list.map(r => card(r, fresh.has(r.id))) : [el('div', 'empty', msg)]));
+  });
+}
+
+async function load() {
+  try { items = await api('/api/requests'); $('offline').hidden = true; render(); }
+  catch (e) { $('offline').hidden = false; }
+}
+
+document.addEventListener('click', async e => {
+  const b = e.target.closest('button[data-action]'); if (!b) return;
+  const by = $('me').value.trim();
+  if (b.dataset.action === 'take' && !by) { toast('Ilagay muna ang pangalan mo sa itaas.'); $('me').focus(); return; }
+  b.disabled = true;
+  try { await api('/api/requests/' + b.dataset.id, { action: b.dataset.action, by }); await load(); }
+  catch (x) { toast(x.message); b.disabled = false; }
+});
+$('clear').addEventListener('click', async () => {
+  if (!clearArmed) { clearArmed = true; $('clear').textContent = 'Tap again to clear finished'; setTimeout(() => { clearArmed = false; $('clear').textContent = 'Clear finished (demo)'; }, 3000); return; }
+  await api('/api/clear-done', {}).catch(() => {}); clearArmed = false; $('clear').textContent = 'Clear finished (demo)'; load();
+});
+
+load();
+setInterval(load, 3000);
+</script>
+</body>
+</html>

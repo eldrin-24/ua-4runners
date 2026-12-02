@@ -1,0 +1,314 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>UA 4Runners</title>
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="ua-logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style>
+.hero{display:grid;grid-template-columns:minmax(0,45fr) minmax(0,55fr);min-height:min(calc(100svh - 72px),820px)}
+.hleft{background:#fff;display:flex;align-items:center;padding-block:clamp(36px,5vw,64px)}
+.hin{max-width:520px;margin-left:auto;width:100%}
+.kicker{margin:0 0 10px;color:#4a5a86;font-size:13px;font-weight:700;letter-spacing:.16em;text-transform:uppercase}
+h1{font-size:clamp(36px,4vw,52px);font-weight:900;text-transform:uppercase;letter-spacing:-.02em;line-height:1.05;color:var(--navy);margin:0 0 14px}
+.lead{color:var(--mute);font-size:17px;margin:0 0 26px}
+.hbtns{display:grid;gap:12px;margin-bottom:30px}
+.steps{list-style:none;margin:0;padding:22px 0 0;border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;counter-reset:s}
+.steps li{counter-increment:s;border-left:4px solid var(--gold);padding-left:12px;font-size:14px;color:var(--mute);line-height:1.35}
+.steps li:nth-child(2){border-color:var(--red)}.steps li:nth-child(3){border-color:var(--navy)}
+.steps li::before{content:"0" counter(s);display:block;font-size:24px;font-weight:900;color:var(--ink);margin-bottom:4px}
+.hright{color:#fff;display:flex;align-items:flex-end;padding:clamp(32px,5vw,72px) max(5vw,16px) clamp(32px,5vw,64px) clamp(32px,5vw,80px);background:linear-gradient(180deg,rgba(6,26,74,.72),rgba(6,26,74,.9)),url(campus-hallway.jpg) center 30%/cover no-repeat,var(--navy)}
+.hcopy{max-width:620px}
+.mega{font-size:clamp(48px,6.4vw,104px);font-weight:900;text-transform:uppercase;letter-spacing:-.03em;line-height:.95;margin:0 0 clamp(40px,8vh,110px)}
+.mega em{font-style:normal;color:var(--gold)}
+.rule{display:block;width:48px;height:4px;background:var(--gold);margin-bottom:18px}
+.hcopy b{display:block;font-size:22px;font-weight:800;line-height:1.2;margin-bottom:8px;max-width:20em}
+.hcopy p{margin:0;color:#d5dcef;max-width:30em}
+/* ---- services: editorial asymmetric grid ---- */
+.svhead{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:20px clamp(32px,6vw,96px);align-items:end;border-bottom:4px solid var(--navy);padding-bottom:24px;margin-bottom:14px}
+.svhead h2{margin:0;font-size:clamp(34px,4.6vw,64px);font-weight:900;text-transform:uppercase;letter-spacing:-.03em;line-height:.95;color:var(--navy)}
+.svhead h2 span{display:block;white-space:nowrap}
+.svhead h2 i{font-style:normal;color:var(--red)}
+.svhead .note{border-left:4px solid var(--gold);padding-left:16px}
+.svhead .count{display:block;margin-bottom:10px;font-size:13px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--navy)}
+.svhead p{margin:0;color:var(--mute);font-size:16px;max-width:28em}
+.svgrid{display:grid;gap:12px;grid-template-columns:repeat(12,minmax(0,1fr));grid-template-areas:"wa wa wa wa wa wa wa sp sp sp sp sp" "wa wa wa wa wa wa wa cr cr cr cr cr" "of of of of tr tr tr tr rs rs rs rs" "ev ev ev ev ev ev ev mt mt mt mt mt" "ot ot ot ot ot ot ot ot ot ot ot ot"}
+.a-water{grid-area:wa}.a-spill{grid-area:sp}.a-cr{grid-area:cr}.a-office{grid-area:of}.a-trash{grid-area:tr}.a-restock{grid-area:rs}.a-event{grid-area:ev}.a-maint{grid-area:mt}.a-other{grid-area:ot}
+/* panel base: white */
+.sv{--pad:24px;display:flex;flex-direction:column;gap:16px;padding:var(--pad);background:#fff;color:var(--navy);border:1px solid var(--line);border-radius:4px;font:inherit;text-align:left;cursor:pointer;transition:background-color .15s,border-color .15s}
+.sv:hover{background:#f7f9fc;border-color:var(--navy)}
+.sv:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.sv .ic{display:block;width:32px;height:32px;flex:none}
+.sv-body{display:flex;flex-direction:column;gap:10px;flex:1}
+.sv-name,.sv-desc{display:block}
+.sv-name{font-size:21px;font-weight:900;text-transform:uppercase;letter-spacing:-.01em;line-height:1.1}
+.sv-name::after{content:"";display:block;width:32px;height:3px;margin-top:12px;background:var(--gold)}
+.sv-desc{color:var(--mute);font-size:16px;line-height:1.5}
+.sv-go{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:auto;padding-top:14px;border-top:1px solid var(--line);font-size:14px;font-weight:800;letter-spacing:.04em;text-transform:uppercase}
+.sv-go svg{width:20px;height:20px;flex:none;transition:transform .15s}
+.sv:hover .sv-go svg,.sv:focus-visible .sv-go svg{transform:translate(2px,-2px)}
+/* standard + urgent panels: icon sits beside the name, keeping panels compact */
+.sv:not(.feature):not(.wide){display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:1fr auto;gap:16px 20px}
+.sv:not(.feature):not(.wide) .ic{grid-column:2;grid-row:1}
+.sv:not(.feature):not(.wide) .sv-body{grid-column:1;grid-row:1}
+.sv:not(.feature):not(.wide) .sv-go{grid-column:1/-1}
+/* water refill: navy feature */
+.sv.feature{--pad:clamp(28px,3vw,40px);gap:20px;background:var(--navy);color:#fff;border-color:var(--navy)}
+.sv.feature:hover{background:#0d2c78;border-color:#0d2c78}
+.sv.feature .ic{color:var(--gold)}
+.sv.feature .sv-body{justify-content:flex-end;gap:14px}
+.sv.feature .sv-name{font-size:clamp(36px,5vw,72px);letter-spacing:-.03em;line-height:.95}
+.sv.feature .sv-name::after{width:56px;height:5px;margin-top:16px}
+.sv.feature .sv-desc{color:#dbe2f3;font-size:18px;max-width:30em}
+.sv.feature .sv-go{border-color:rgba(255,255,255,.22);color:var(--gold)}
+/* urgent: red */
+.sv.urgent{background:var(--red);color:#fff;border-color:var(--red)}
+.sv.urgent:hover{background:#b8191f;border-color:#b8191f}
+.sv.urgent .sv-name{font-size:clamp(24px,2.4vw,30px)}
+.sv.urgent .sv-name::after{background:#fff}
+.sv.urgent .sv-desc{color:#ffe4e4}
+.sv.urgent .sv-go{border-color:rgba(255,255,255,.3)}
+/* other help: full-width yellow */
+.sv.wide{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:16px 32px;--pad:clamp(24px,2.6vw,36px);background:var(--gold);color:var(--navy);border-color:var(--gold)}
+.sv.wide:hover{background:#ffc634;border-color:#ffc634}
+.sv.wide:focus-visible{outline-color:var(--navy)}
+.sv.wide .sv-body{gap:6px}
+.sv.wide .sv-name{font-size:clamp(30px,4vw,54px);letter-spacing:-.03em;line-height:.95}
+.sv.wide .sv-name::after{display:none}
+.sv.wide .sv-desc{color:#3d3200;font-size:17px}
+.sv.wide .sv-go{margin:0;padding:0;border:0;white-space:nowrap}
+@media(max-width:1000px){.svhead{grid-template-columns:minmax(0,1fr)}.svhead h2 span{white-space:normal}.svgrid{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-areas:"wa wa" "sp cr" "of tr" "rs mt" "ev ev" "ot ot"}}
+@media(max-width:600px){.svgrid{grid-template-columns:minmax(0,1fr);grid-template-areas:"wa" "sp" "cr" "of" "tr" "rs" "ev" "mt" "ot"}.sv{--pad:20px;gap:14px}.sv.feature{--pad:24px}.sv.wide{grid-template-columns:minmax(0,1fr);gap:14px}.sv-name{font-size:20px}}
+@media(prefers-reduced-motion:reduce){.sv,.sv-go svg{transition:none}.sv:hover .sv-go svg,.sv:focus-visible .sv-go svg{transform:none}}
+.mybar{background:#fff;border-bottom:1px solid var(--line)}
+.mybar+.band{padding-top:clamp(48px,6vw,88px)!important}
+.mine{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:14px}
+.m{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px 18px;display:flex;gap:14px;align-items:flex-start}
+.m>div:last-child{flex:1}
+.m h3{margin:0 0 2px;font-size:17px;font-weight:800}
+.m .meta{font-size:14px;color:var(--mute)}
+.m .top{display:flex;justify-content:space-between;gap:8px;align-items:center;margin-bottom:4px}
+.ref{font:700 13px ui-monospace,Consolas,monospace;color:var(--mute)}
+.empty{grid-column:1/-1;background:#fff;border:1px dashed var(--line);border-radius:14px;padding:28px;text-align:center;color:var(--mute)}
+.drawer{border:0;padding:0;margin:auto;width:min(560px,calc(100vw - 32px));max-width:none;height:fit-content;max-height:calc(100dvh - 48px);overflow:auto;border-radius:20px;background:#fff;color:var(--ink);box-shadow:0 30px 80px rgba(6,26,74,.45)}
+.drawer::backdrop{background:rgba(6,26,74,.55)}
+.panel{padding:24px 24px calc(28px + env(safe-area-inset-bottom,0px))}
+.dhead{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:4px}
+.dhead h2{font-size:24px;font-weight:900;text-transform:uppercase;color:var(--navy);margin:0}
+.x{width:44px;height:44px;border-radius:10px;border:1px solid var(--line);background:transparent;font-size:18px;cursor:pointer;flex:none}
+.sub{margin:0 0 18px;color:var(--mute);font-size:15px}
+.done{text-align:center;padding-top:20px}
+.check{width:72px;height:72px;border-radius:50%;background:#e3f4ea;color:var(--green);display:grid;place-items:center;margin:0 auto 16px}
+.bigref{font:900 40px Inter,sans-serif;letter-spacing:.02em;color:var(--navy);margin:4px 0 10px}
+.done .btn{margin-top:10px}
+@media(prefers-reduced-motion:no-preference){.drawer[open]{animation:slide .25s ease-out}@keyframes slide{from{transform:translateY(16px) scale(.98);opacity:0}}}
+@media(max-width:900px){.hero{grid-template-columns:minmax(0,1fr);min-height:0}.hin{margin:0 auto}.hright{min-height:400px}.mega{margin-bottom:40px}}
+@media(max-width:560px){.steps{grid-template-columns:minmax(0,1fr)}.panel{padding:18px}}
+</style>
+</head>
+<body>
+
+<header class="nav pad" id="nav">
+  <div class="wrap">
+    <a class="brand" href="#home"><img src="ua-logo.png" alt="University of the Assumption seal"><span><small>University of the Assumption</small><b>4Runners</b></span></a>
+    <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false">☰</button>
+    <nav class="links" id="links">
+      <a href="#services">Services</a>
+      <a href="#my">My requests</a>
+      <a class="cta" href="#request" data-open>Request a 4Runner</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero" id="home">
+  <div class="hleft pad">
+    <div class="hin">
+      <p class="kicker">Campus utility services</p>
+      <h1>Need a 4Runner?</h1>
+      <p class="lead">Water refills, CR cleaning, room setup and more. For students, faculty and staff. No account and no load needed: just connect to the campus Wi-Fi.</p>
+      <div class="hbtns">
+        <a class="btn solid" href="#request" data-open>Request a 4Runner</a>
+        <a class="btn outline" href="#my">Track my requests</a>
+      </div>
+      <ol class="steps">
+        <li>Choose the service and room</li>
+        <li>A 4Runner accepts it on the board</li>
+        <li>Watch it change to Done</li>
+      </ol>
+    </div>
+  </div>
+  <div class="hright">
+    <div class="hcopy">
+      <p class="mega">Clean.<br>Refilled.<br><em>Ready.</em></p>
+      <i class="rule"></i>
+      <b>Water, cleaning and room setup in one request</b>
+      <p>Connecting students, faculty and our 4Runners so every room on campus stays ready for class.</p>
+    </div>
+  </div>
+</section>
+<div class="stripe" aria-hidden="true"><i></i><i></i><i></i></div>
+
+<section class="band pad mybar" id="my">
+  <div class="wrap">
+    <h2 class="sec">My requests</h2>
+    <p class="secsub">Requests sent from this phone. Status updates by itself.</p>
+    <div class="mine" id="mine"></div>
+  </div>
+</section>
+
+<section class="band pad" id="services" style="padding-top:0">
+  <div class="wrap">
+    <header class="svhead">
+      <h2><span>Here to help<i>.</i></span> <span>Ready to serve<i>.</i></span></h2>
+      <div class="note">
+        <span class="count">09 services · one request</span>
+        <p>Choose a service and the request form opens with it already selected.</p>
+      </div>
+    </header>
+    <div class="svgrid" id="svc"></div>
+  </div>
+</section>
+
+<footer class="pad">
+  <div class="wrap">
+    <a class="brand" href="#home"><img src="ua-logo.png" alt=""><span><small>University of the Assumption</small><b>4Runners</b></span></a>
+    <p>© 2026 University of the Assumption · <a href="/board">4Runner board</a></p>
+  </div>
+</footer>
+
+<dialog class="drawer" id="reqDialog" aria-label="Request a 4Runner">
+  <div class="panel">
+    <form id="reqForm" novalidate>
+      <div class="dhead"><h2>Request a 4Runner</h2><button type="button" class="x" data-close aria-label="Close">✕</button></div>
+      <p class="sub">Takes about 15 seconds.</p>
+      <label>Service needed <select id="fService"></select></label>
+      <div class="row">
+        <label>Building <select id="fBldg"></select></label>
+        <label>Floor <select id="fFloor"></select></label>
+      </div>
+      <label id="roomLabel">Room <input id="fRoom" maxlength="40" placeholder="e.g. 204, 306, 404 or Faculty CR" autocomplete="off"></label>
+      <label>Department / office <select id="fDept"></select></label>
+      <label>Details <small>(optional)</small><textarea id="fDetails" maxlength="200" placeholder="e.g. 2 gallons for the dispenser"></textarea></label>
+      <label>Urgency
+        <div class="seg">
+          <label><input type="radio" name="urg" id="uNormal" checked><span>Normal</span></label>
+          <label><input type="radio" name="urg" id="uUrgent" class="urg"><span>Urgent</span></label>
+        </div>
+      </label>
+      <div class="row">
+        <label>Your name <input id="fName" maxlength="50" autocomplete="name"></label>
+        <label>Contact <small>(optional)</small><input id="fContact" maxlength="30" placeholder="e.g. local 214"></label>
+      </div>
+      <button class="btn red" type="submit" id="fSubmit">Send request</button>
+      <p class="err" id="fErr" role="alert"></p>
+    </form>
+
+    <div class="done" id="sent" hidden>
+      <div class="dhead" style="justify-content:flex-end"><button type="button" class="x" data-close aria-label="Close">✕</button></div>
+      <div class="check"><svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg></div>
+      <h2 style="margin:0;font-size:24px;font-weight:900;text-transform:uppercase;color:var(--navy)">Request sent</h2>
+      <p class="sub" style="margin:6px 0 0">Your reference number</p>
+      <div class="bigref" id="sentRef"></div>
+      <p class="sub">It is now on the 4Runner board. Track it under <b>My requests</b>.</p>
+      <a class="btn solid" href="#my" data-close>Track my request</a>
+      <button class="btn outline" type="button" id="againBtn">Make another request</button>
+    </div>
+  </div>
+</dialog>
+
+<script src="common.js"></script>
+<script>
+const STAT = { pending: 'Waiting for a 4Runner', in_progress: 'On the way', done: 'Done' };
+const opt = v => `<option>${v}</option>`;
+$('fService').innerHTML = SERVICES.map(s => `<option value="${s[0]}">${s[1]}</option>`).join('');
+$('fBldg').innerHTML = '<option value="">Choose…</option>' + BLDGS.map(([g, l]) => `<optgroup label="${g}">${l.map(opt).join('')}</optgroup>`).join('');
+$('fFloor').innerHTML = FLOORS.map(opt).join('');
+$('fDept').innerHTML = DEPTS.map(opt).join('');
+{
+  const STYLE = { water: ['feature', 'Request a refill'], spill: ['urgent', 'Report it now'], other: ['wide', 'Describe it in your request'] };
+  const icon = p => `<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg>`;
+  const arrow = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg>';
+  $('svc').innerHTML = SERVICES.map(s => {
+    const [kind, go] = STYLE[s[0]] || ['', 'Request'];
+    return `<button type="button" class="sv ${kind} a-${s[0]}" data-s="${s[0]}" aria-label="Request ${s[1]}">`
+      + icon(s[3])
+      + `<span class="sv-body"><span class="sv-name">${s[1]}</span><span class="sv-desc">${s[2]}</span></span>`
+      + `<span class="sv-go">${go}${arrow}</span></button>`;
+  }).join('');
+}
+
+/* navbar */
+const nav = $('nav');
+$('burger').addEventListener('click', () => { const o = nav.classList.toggle('open'); $('burger').setAttribute('aria-expanded', o); });
+$('links').addEventListener('click', e => { if (e.target.closest('a')) { nav.classList.remove('open'); $('burger').setAttribute('aria-expanded', false); } });
+
+/* drawer */
+const dlg = $('reqDialog');
+function openReq() { if (!dlg.open) { if (dlg.showModal) dlg.showModal(); else dlg.setAttribute('open', ''); } }
+function closeReq() { if (dlg.close) dlg.close(); else dlg.removeAttribute('open'); }
+document.addEventListener('click', e => {
+  if (e.target.closest('[data-open]')) { e.preventDefault(); nav.classList.remove('open'); showForm(); openReq(); }
+  if (e.target.closest('[data-close]')) closeReq();
+});
+dlg.addEventListener('click', e => { if (e.target === dlg) closeReq(); });
+$('svc').addEventListener('click', e => { const b = e.target.closest('button[data-s]'); if (b) { $('fService').value = b.dataset.s; showForm(); openReq(); } });
+function showForm() { $('sent').hidden = true; $('reqForm').hidden = false; }
+$('againBtn').addEventListener('click', () => { ['fRoom', 'fDetails'].forEach(id => $(id).value = ''); $('uNormal').checked = true; showForm(); });
+
+const roomLabel = $('roomLabel').firstChild;
+$('fBldg').addEventListener('change', () => { const b = $('fBldg').value; roomLabel.textContent = b ? 'Room in ' + short(b) + ' ' : 'Room '; });
+
+/* this phone's requests */
+const store = {
+  get(k, d) { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch (e) { return d; } },
+  set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+};
+$('fName').value = store.get('ua4r-name', '');
+$('fContact').value = store.get('ua4r-contact', '');
+
+$('reqForm').addEventListener('submit', async e => {
+  e.preventDefault();
+  const body = { service: $('fService').value, building: $('fBldg').value, floor: $('fFloor').value, room: $('fRoom').value.trim(), dept: $('fDept').value, details: $('fDetails').value.trim(), urgency: $('uUrgent').checked ? 'urgent' : 'normal', name: $('fName').value.trim(), contact: $('fContact').value.trim() };
+  if (!body.building || !body.room || !body.name) { $('fErr').textContent = 'Please choose the building, type the room, and enter your name.'; return; }
+  $('fErr').textContent = ''; $('fSubmit').disabled = true;
+  try {
+    const r = await api('/api/requests', body);
+    store.set('ua4r-name', body.name); store.set('ua4r-contact', body.contact);
+    store.set('ua4r-mine', [r.id, ...store.get('ua4r-mine', [])].slice(0, 20));
+    $('sentRef').textContent = r.id;
+    $('reqForm').hidden = true; $('sent').hidden = false;
+    refresh();
+  } catch (x) { $('fErr').textContent = x.message; }
+  $('fSubmit').disabled = false;
+});
+
+async function refresh() {
+  const box = $('mine');
+  const empty = () => box.replaceChildren(el('div', 'empty', 'No requests from this phone yet. Tap "Request a 4Runner" to send one.'));
+  const ids = store.get('ua4r-mine', []);
+  if (!ids.length) return empty();
+  let list;
+  try { list = await api('/api/requests?ids=' + ids.join(',')); }
+  catch (e) { if (!box.querySelector('.m')) box.replaceChildren(el('div', 'empty', e.message)); return; }
+  // forget requests that were cleared from the board
+  if (list.length < ids.length) store.set('ua4r-mine', ids.filter(id => list.some(r => r.id === id)));
+  if (!list.length) return empty();
+  list.sort((a, b) => b.createdAt - a.createdAt);
+  box.replaceChildren(...list.map(r => {
+    const s = svc(r.service), c = el('article', 'm'), i = el('div', 'ico'); i.innerHTML = sv(s[3]);
+    const d = el('div'), top = el('div', 'top');
+    top.append(el('span', 'chip c-' + r.status, STAT[r.status]), el('span', 'ref', r.id));
+    d.append(top, el('h3', '', s[1]), el('div', 'meta', place(r) + ' · ' + ago(r.createdAt)));
+    if (r.takenBy) d.append(el('div', 'meta', (r.status === 'done' ? 'Done by ' : 'Accepted by ') + r.takenBy));
+    c.append(i, d); return c;
+  }));
+}
+refresh();
+setInterval(refresh, 4000);
+</script>
+</body>
+</html>
